@@ -1,4 +1,5 @@
 import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { adminMe, viewerMe, viewerRole, administratorRole } from "./test/fixtures.js";
 import { renderApp } from "./test/render.js";
@@ -39,5 +40,42 @@ describe("authentication routing", () => {
     expect(
       await screen.findByText("Casdoor did not share an email address, so sign-in was denied."),
     ).toBeInTheDocument();
+  });
+
+  it("returns to the login page after signing out", async () => {
+    const user = userEvent.setup();
+    let signedIn = true;
+
+    renderApp({
+      route: "/projects",
+      me: adminMe,
+      routes: [
+        {
+          path: "/api/auth/me",
+          respond: () =>
+            signedIn
+              ? { body: adminMe }
+              : {
+                  status: 401,
+                  body: { error: { code: "UNAUTHENTICATED", message: "Authentication required" } },
+                },
+        },
+        { path: "/api/projects", respond: () => ({ body: [] }) },
+        {
+          method: "POST",
+          path: "/api/auth/logout",
+          respond: () => {
+            signedIn = false;
+            return { status: 204 };
+          },
+        },
+      ],
+    });
+
+    expect(await screen.findByRole("heading", { name: "Projects" })).toBeInTheDocument();
+    const signOutButtons = await screen.findAllByRole("button", { name: "Sign out" });
+    await user.click(signOutButtons[0]);
+
+    expect(await screen.findByText("Sign in to the playground")).toBeInTheDocument();
   });
 });

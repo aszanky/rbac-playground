@@ -257,3 +257,19 @@ Errors use `{ "error": { "code", "message", "fields?" } }` with codes `UNAUTHENT
 | SQLite cannot open after mounting a host directory | Bind mount permissions do not allow uid 1000 | Use the named volume, or `chown -R 1000:1000` the host directory |
 | `docker compose up` says `.env` missing | Compose requires the env file | `cp .env.example .env` and fill it |
 
+### run on playdev
+
+```bash
+docker rm -f rbac
+docker build --no-cache -t rbac-simulation .
+
+# APP_BASE_URL in .env must be the exact PWD URL, no trailing slash
+docker run -d --name rbac -p 3000:3000 \
+  --env-file .env \
+  -e DATABASE_PATH=/data/app.db \
+  -v rbac-data:/data \
+  rbac-simulation
+```
+
+http://localhost:5173/api/auth/callback
+https://dacgrg7ggvhh843dnh5g-dc6v5a0retc2cj1ohuhg-3000.labs.playdev.online/api/auth/callback

@@ -38,7 +38,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     await api.logout();
-    queryClient.clear();
+    queryClient.setQueryData<Me | null>(["me"], null);
+    queryClient.removeQueries({
+      predicate: (query) => query.queryKey[0] !== "me",
+    });
   }, [queryClient]);
 
   const refresh = useCallback(async () => {
