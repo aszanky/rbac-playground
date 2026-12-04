@@ -7,7 +7,7 @@ import { renderApp } from "./test/render.js";
 describe("authentication routing", () => {
   it("redirects anonymous visitors to login with a safe return target", async () => {
     renderApp({ route: "/projects", me: null });
-    const link = await screen.findByRole("link", { name: /Continue with Casdoor/i });
+    const link = await screen.findByRole("link", { name: /Continue with SSO/i });
     expect(link).toHaveAttribute("href", "/api/auth/login?returnTo=%2Fprojects");
     expect(screen.getByText("Sign in to the playground")).toBeInTheDocument();
   });

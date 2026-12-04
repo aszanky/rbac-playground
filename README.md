@@ -97,7 +97,7 @@ The redirect URI is always derived from `APP_BASE_URL`, so both values must desc
 | `SESSION_SECRET`        | yes      | At least 32 characters; signs login transactions                     |
 | `BOOTSTRAP_ADMIN_EMAILS`| no       | Comma-separated emails, case-insensitive; empty enables first-user rule |
 | `PORT`                  | no       | API port, default `3000`                                             |
-| `DATABASE_PATH`         | no       | SQLite file, default `./data/app.db`                                 |
+| `DATABASE_PATH`         | no       | SQLite file, default `./data/app.db`; relative to the server process cwd |
 | `SESSION_TTL_HOURS`     | no       | Session lifetime, default `168` (7 days)                             |
 | `APP_PORT`              | compose  | Host port published by `docker-compose.yml`, default `3000`          |
 
@@ -114,7 +114,7 @@ npm run dev
 
 - Web client: `http://localhost:5173`
 - API: `http://localhost:3000` (Vite proxies `/api` to it)
-- SQLite file: `./data/app.db`
+- SQLite file: `server/data/app.db` with `npm run dev` (the server workspace is the cwd). `npm start` from the repository root uses `./data/app.db`. Set an absolute `DATABASE_PATH` in `.env` to keep one location.
 
 Use the Vite URL for browsing. The development callback is `http://localhost:5173/api/auth/callback`, which the proxy forwards to Express.
 

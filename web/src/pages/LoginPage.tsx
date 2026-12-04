@@ -69,7 +69,7 @@ export function LoginPage() {
                 className={buttonClass("primary", "lg", "w-full")}
               >
                 <ShieldCheck className="h-4 w-4" />
-                Continue with Casdoor
+                Continue with SSO
                 <ArrowRight className="h-4 w-4 opacity-70" />
               </a>
 
